@@ -1,10 +1,15 @@
 import express from "express"
+import { myMiddleware } from "./middlewares/my-middleware"
+import { measureMemory } from "vm"
 
 const PORT = 3333
 
 // Inicializando o express e colocando dentro do app todos os recursoso que vamos ter disponiveis do express
 const app = express()
 app.use(express.json()) // Dizendo pra api que vamos utilizar o json
+
+// Middleware Global (aplica para todas as rotas abaixo dele)
+// app.use(myMiddleware)
 
 // Criando a rota GET
 // Tudo o que passa na rota/url ele vai ser refletido na resposta
@@ -14,7 +19,8 @@ app.get("/products", (request, response) => {
   response.send(`Página  ${page} de ${limit}`)
 })
 
-app.post("/products", (request, response) => {
+// Middleware local em uma rota especifica. 
+app.post("/products", myMiddleware, (request, response) => {
   const { name, price} = request.body
 
   // response.send(`Produto ${name} custa $ ${price}`)
