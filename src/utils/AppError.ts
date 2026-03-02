@@ -1,5 +1,3 @@
-import { stat } from "fs"
-
 class AppError {
   message: String
   statusCode: number

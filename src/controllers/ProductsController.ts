@@ -20,8 +20,20 @@ class ProductsController {
     const { name, price } = request.body
 
     // verifica se o nome não foi informado
-    if(!name || !price){
-      throw new AppError("Nome e preço do produto são obrigatórios")
+    if(!name){
+      throw new AppError("Nome do produto é obrigatório")
+    }
+
+    if(name.trim().length < 6) {
+      throw new AppError("Nome do produto precisa ter pelo menso 6 caracteres")
+    }
+
+    if(!price){
+      throw new AppError("Preço do produto é obrigatório")
+    }
+
+    if(price < 0 ) {
+      throw new AppError("Preço do pruduto não pode ser menor que 0")
     }
 
     // throw new Error("Erro ao tentar criar um produto!")
