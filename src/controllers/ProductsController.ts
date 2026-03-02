@@ -20,8 +20,8 @@ class ProductsController {
   create(request: Request, response: Response) {
     const bodyScheme = z.object({
       // define o tipo
-      name: z.string(),
-      price: z.number(),
+      name: z.string({ required_error: "Name is required"}),
+      price: z.number({ required_error: "Price is required"}),
     })
 
     // desetrutura o name e o price e recupera os dados novamente. Quando não passa na vaidação ele lança uma excessão
