@@ -20,13 +20,19 @@ class ProductsController {
   create(request: Request, response: Response) {
     const bodyScheme = z.object({
       // define o tipo
-      name: z.string({ required_error: "Name is required"}),
-      price: z.number({ required_error: "Price is required"}),
+      name: z
+        .string({ required_error: "Name is required" })
+        .trim()
+        .min(6, { message: "Name must be 6 or more caracters" }),
+
+      price: z
+        .number({ required_error: "Price is required" })
+        .positive({ message: "Price must be positive" }),
     })
 
     // desetrutura o name e o price e recupera os dados novamente. Quando não passa na vaidação ele lança uma excessão
-    const { name, price} = bodyScheme.parse(request.body)
- 
+    const { name, price } = bodyScheme.parse(request.body)
+
     /*
     // verifica se o nome não foi informado
     if(!name){
