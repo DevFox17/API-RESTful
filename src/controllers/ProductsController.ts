@@ -1,5 +1,6 @@
 import { Request, Response } from "express"
 import { AppError } from "../utils/AppError"
+import { z } from "zod"
 
 class ProductsController {
   /**
@@ -17,8 +18,16 @@ class ProductsController {
   }
 
   create(request: Request, response: Response) {
-    const { name, price } = request.body
+    const bodyScheme = z.object({
+      // define o tipo
+      name: z.string(),
+      price: z.number(),
+    })
 
+    // desetrutura o name e o price e recupera os dados novamente
+    const { name, price} = bodyScheme.parse(request.body)
+ 
+    /*
     // verifica se o nome não foi informado
     if(!name){
       throw new AppError("Nome do produto é obrigatório")
@@ -35,7 +44,7 @@ class ProductsController {
     if(price < 0 ) {
       throw new AppError("Preço do pruduto não pode ser menor que 0")
     }
-
+     */
     // throw new Error("Erro ao tentar criar um produto!")
     // throw new AppError("Erro ao tentar criar um produto!")
 
