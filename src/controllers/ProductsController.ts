@@ -24,7 +24,7 @@ class ProductsController {
       price: z.number(),
     })
 
-    // desetrutura o name e o price e recupera os dados novamente
+    // desetrutura o name e o price e recupera os dados novamente. Quando não passa na vaidação ele lança uma excessão
     const { name, price} = bodyScheme.parse(request.body)
  
     /*
