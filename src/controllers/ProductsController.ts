@@ -19,6 +19,11 @@ class ProductsController {
   create(request: Request, response: Response) {
     const { name, price } = request.body
 
+    // verifica se o nome não foi informado
+    if(!name || !price){
+      throw new AppError("Nome e preço do produto são obrigatórios")
+    }
+
     // throw new Error("Erro ao tentar criar um produto!")
     // throw new AppError("Erro ao tentar criar um produto!")
 
